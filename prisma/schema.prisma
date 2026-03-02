@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  price       Float
+  quantity    Int      @default(0)
+  userId      Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime
+  roles     UserRole @default(TECHNICIEN)
+}
+
+enum UserRole {
+  ADMIN
+  MANAGER
+  TECHNICIEN
+}
